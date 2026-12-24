@@ -1,0 +1,63 @@
+name: Deploy website
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v6
+
+      - name: Check that every link and file exists
+        run: python3 scripts/check-links.py
+
+      - name: Set up Pages
+        id: pages
+        uses: actions/configure-pages@v5
+
+      - name: Assemble the site
+        run: |
+          mkdir _site
+          rsync -a --exclude='.git' --exclude='.github' --exclude='scripts' --exclude='_site' --exclude='README.md' --exclude='.gitignore' ./ _site/
+          BASE="${{ steps.pages.outputs.base_url }}"
+          BASE="${BASE%/}"
+          grep -rl "__BASE_URL__" _site --include='*.html' | xargs -r sed -i "s|__BASE_URL__|${BASE}|g"
+          printf 'User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n' "$BASE" > _site/robots.txt
+          DATE=$(date -u +%F)
+          {
+            echo '<?xml version="1.0" encoding="UTF-8"?>'
+            echo '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+            for p in "" "privacy.html" "terms.html"; do
+              echo "  <url><loc>${BASE}/${p}</loc><lastmod>${DATE}</lastmod></url>"
+            done
+            echo '</urlset>'
+          } > _site/sitemap.xml
+
+      - name: Upload the site
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
