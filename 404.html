@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<base href="__BASE_URL__/">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Page not found | Tutova</title>
+<meta name="description" content="This page could not be found.">
+<meta name="theme-color" content="#070d24">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem('tutova-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<div class="pg">
+<span class="orb" style="width:520px;height:520px;left:-160px;top:40px;background:radial-gradient(circle,rgba(75,123,247,.45),transparent 68%)"></span>
+<header class="hd0"><div class="w"><div class="nv" style="display:flex;align-items:center;justify-content:space-between;gap:12px"><a class="lg" href="./"><span class="lm" data-mono>TV</span><span data-brand>Tutova</span></a><a class="btn gh" href="index.html">Back to home</a></div></div></header>
+<main class="nf" id="main"><div><h1>404</h1><p style="font-size:20px;margin:10px 0 26px">That page does not exist, but your classes are waiting.</p><a class="btn" href="./">Back to the home page</a></div></main>
+</div>
+<script src="site.config.js"></script>
+<script>
+(function(){var C=Object.assign({brand:'Tutova',mono:'TV'},window.SITE_CONFIG||{});
+document.querySelectorAll('[data-brand]').forEach(function(e){e.textContent=C.brand});
+document.querySelectorAll('[data-mono]').forEach(function(e){e.textContent=C.mono});
+document.querySelectorAll('[data-email]').forEach(function(a){if(C.email){a.href='mailto:'+C.email;a.textContent=C.email}else{a.removeAttribute('href');a.textContent='our contact details (coming soon)'}})})();
+</script>
+</body>
+</html>
